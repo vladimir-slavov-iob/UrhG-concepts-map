@@ -167,7 +167,6 @@ main.has-selection .diagram { min-width: 620px; }
 .related-relationship { stroke: #8d7b9e; stroke-dasharray: 5 4; }
 .aggregation-diamond { fill: var(--canvas); stroke: #87938e; stroke-width: 1.35; }
 .multiplicity { fill: var(--ink-soft); font-family: var(--font-sans); font-size: 13px; font-weight: 650; }
-.relationship-label { fill: #89928e; font-family: var(--font-sans); font-size: 9px; }
 
 .concept-node { cursor: pointer; outline: none; transition: opacity 150ms ease; }
 .node-shape {
