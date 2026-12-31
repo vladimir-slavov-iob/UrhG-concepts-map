@@ -175,7 +175,6 @@ main.has-selection .diagram { min-width: 620px; }
   stroke-width: 1;
   transition: filter 150ms ease, stroke-width 150ms ease;
 }
-.abstract-shape { stroke-dasharray: 4 3; }
 .concept-node[data-color="green"] .node-shape { fill: var(--green-light); stroke: #82a391; }
 .concept-node[data-color="gold"] .node-shape { fill: var(--gold-light); stroke: #c6a875; }
 .concept-node[data-color="purple"] .node-shape { fill: var(--purple-light); stroke: #aa99be; }
