@@ -1,0 +1,12 @@
+{
+  "name": "urhg-concepts-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dependency-free, bilingual interactive map of UrhG software and data concepts.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test",
+    "check": "node --check data.js && node --check app.js && node --test"
+  },
+  "license": "CC-BY-4.0"
+}

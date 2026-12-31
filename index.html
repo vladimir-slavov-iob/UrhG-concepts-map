@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive map of software and data concepts in the German Act on Copyright and Related Rights (UrhG), with German statutory excerpts and English translation links.">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Urheberrechtsgesetz (UrhG) Concept Relationships</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#concept-map">Skip to the concept map</a>
+
+  <header class="site-header">
+    <a class="brand" href="./">Urheberrechtsgesetz (UrhG) Concept Relationships</a>
+    <nav aria-label="Statutory sources">
+      <a href="https://www.gesetze-im-internet.de/urhg/" target="_blank" rel="noopener noreferrer">German original ↗</a>
+      <a href="https://www.gesetze-im-internet.de/englisch_urhg/" target="_blank" rel="noopener noreferrer">English translation ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="map" aria-label="Interactive UrhG concept diagram">
+      <div class="map-toolbar">
+        <p>Hover over a concept, or select it to keep the German text open.</p>
+        <div class="zoom-controls" aria-label="Diagram zoom controls">
+          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <output id="zoom-level" aria-live="polite">100%</output>
+          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="zoom-reset" class="fit-button" type="button" title="Reset zoom">Fit</button>
+        </div>
+      </div>
+
+      <div class="diagram-scroll" id="concept-map" tabindex="0" aria-label="Scrollable concept diagram">
+        <svg id="diagram" class="diagram" viewBox="0 0 1040 930" role="group" aria-labelledby="diagram-title diagram-description">
+          <title id="diagram-title">Software and data concepts in the UrhG</title>
+          <desc id="diagram-description">A UML-inspired map with five dashed groups: databases in general, simple collections, works ineligible for copyright, standalone works, and databases protected by a related right. Element is the parent of work, data, and collection. Literary work is a kind of work, and computer program is a kind of literary work. Database work is a kind of collection, and database follows database work in the source model. Collections contain two or more elements. Every concept can be selected for German statutory text and an English translation link.</desc>
+          <defs>
+            <marker id="inheritance-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+              <path d="M 1 1 L 11 6 L 1 11 Z" class="inheritance-head"></path>
+            </marker>
+            <pattern id="related-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" class="hatch-line"></line>
+            </pattern>
+          </defs>
+
+          <g class="concept-groups" aria-hidden="true">
+            <rect class="group-bracket" x="55" y="18" width="920" height="890" rx="17"></rect>
+            <text class="group-label" transform="translate(31 463) rotate(-90)">databases in general</text>
+
+            <rect class="group-bracket" x="91" y="38" width="853" height="548" rx="15"></rect>
+            <text class="group-label" transform="translate(73 312) rotate(-90)">simple collections</text>
+
+            <rect class="group-bracket" x="116" y="179" width="198" height="133" rx="13"></rect>
+            <text class="group-label" transform="translate(103 245) rotate(-90)">ineligible for copyright</text>
+
+            <rect class="group-bracket" x="335" y="165" width="270" height="398" rx="14"></rect>
+            <text class="group-label" transform="translate(321 364) rotate(-90)">standalone works</text>
+
+            <rect class="group-bracket related-group" x="668" y="740" width="254" height="139" rx="14"></rect>
+            <text class="group-label related-label" transform="translate(651 809) rotate(-90)">protected by a related right</text>
+          </g>
+
+          <g class="relationships" aria-hidden="true">
+            <path class="relationship" data-concepts="data element" d="M215 200 V151 H505 V132" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship" data-concepts="work element" d="M460 195 V132" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship" data-concepts="collection work" d="M700 239 H550" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship" data-concepts="literary-work work" d="M460 325 V283" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship" data-concepts="computer-program literary-work" d="M460 450 V413" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship" data-concepts="database-work collection" d="M795 625 V283" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship related-relationship" data-concepts="database database-work" d="M795 765 V713" marker-end="url(#inheritance-arrow)"></path>
+            <path class="relationship aggregation-line" data-concepts="collection element" d="M914 239 H958 V91 H590"></path>
+            <path class="aggregation-diamond" data-concepts="collection element" d="M890 239 L902 227 L914 239 L902 251 Z"></path>
+            <text class="multiplicity" x="605" y="81">2..*</text>
+            <text class="relationship-label" x="735" y="77">contains · independent elements</text>
+          </g>
+
+          <g class="concept-node" data-concept="element" data-color="slate" transform="translate(420 50)" role="button" tabindex="0" aria-label="Element, Element, section 4(1). Show German text and the English translation link.">
+            <rect class="node-shape abstract-shape" width="170" height="82" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Element</text>
+            <text class="node-german" x="18" y="52" lang="de">Element</text>
+            <text class="node-section" x="18" y="72">§ 4(1)</text>
+            <text class="node-open" x="150" y="69" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="data" data-color="slate" transform="translate(130 200)" role="button" tabindex="0" aria-label="Data, Daten, section 4(1). Show German text and the English translation link.">
+            <rect class="node-shape" width="170" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Data</text>
+            <text class="node-german" x="18" y="52" lang="de">Daten</text>
+            <text class="node-section" x="18" y="75">§ 4(1)</text>
+            <text class="node-open" x="150" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="work" data-color="green" transform="translate(370 195)" role="button" tabindex="0" aria-label="Work, Werk, section 2(2). Show German text and the English translation link.">
+            <rect class="node-shape abstract-shape" width="180" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Work</text>
+            <text class="node-german" x="18" y="52" lang="de">Werk</text>
+            <text class="node-section" x="18" y="75">§ 2(2)</text>
+            <text class="node-open" x="160" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="collection" data-color="gold" transform="translate(700 195)" role="button" tabindex="0" aria-label="Collection, Sammelwerk, section 4(1). Show German text and the English translation link.">
+            <rect class="node-shape" width="190" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Collection</text>
+            <text class="node-german" x="18" y="52" lang="de">Sammelwerk</text>
+            <text class="node-section" x="18" y="75">§ 4(1)</text>
+            <text class="node-open" x="170" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="literary-work" data-color="green" transform="translate(370 325)" role="button" tabindex="0" aria-label="Literary work, Sprachwerk, section 2(1) number 1. Show German text and the English translation link.">
+            <rect class="node-shape" width="180" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Literary work</text>
+            <text class="node-german" x="18" y="52" lang="de">Sprachwerk</text>
+            <text class="node-section" x="18" y="75">§ 2(1) no. 1</text>
+            <text class="node-open" x="160" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="computer-program" data-color="green" transform="translate(370 450)" role="button" tabindex="0" aria-label="Computer program, Computerprogramm, section 69a. Show German text and the English translation link.">
+            <rect class="node-shape" width="180" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Computer program</text>
+            <text class="node-german" x="18" y="52" lang="de">Computerprogramm</text>
+            <text class="node-section" x="18" y="75">§ 69a</text>
+            <text class="node-open" x="160" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="database-work" data-color="gold" transform="translate(700 625)" role="button" tabindex="0" aria-label="Database work, Datenbankwerk, section 4(2). Show German text and the English translation link.">
+            <rect class="node-shape" width="190" height="88" rx="7"></rect>
+            <text class="node-title" x="18" y="31">Database work</text>
+            <text class="node-german" x="18" y="52" lang="de">Datenbankwerk</text>
+            <text class="node-section" x="18" y="75">§ 4(2)</text>
+            <text class="node-open" x="170" y="72" aria-hidden="true">↗</text>
+          </g>
+
+          <g class="concept-node" data-concept="database" data-color="purple" transform="translate(700 765)" role="button" tabindex="0" aria-label="Database, Datenbank, section 87a(1). Show German text and the English translation link.">
+            <rect class="node-shape" width="190" height="88" rx="7"></rect>
+            <rect class="node-hatch" width="190" height="88" rx="7" fill="url(#related-hatch)"></rect>
+            <text class="node-title" x="18" y="31">Database</text>
+            <text class="node-german" x="18" y="52" lang="de">Datenbank</text>
+            <text class="node-section" x="18" y="75">§ 87a(1)</text>
+            <text class="node-open" x="170" y="72" aria-hidden="true">↗</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="legend" aria-label="Relationship legend">
+        <span><svg viewBox="0 0 42 14" aria-hidden="true"><path d="M1 12 7 2l7 10Z"></path><path d="M14 7h27"></path></svg> specialization (“is a”)</span>
+        <span><svg viewBox="0 0 42 14" aria-hidden="true"><path d="m1 7 6-6 6 6-6 6Z"></path><path d="M13 7h28"></path></svg> contains (“has a”)</span>
+        <span><strong>2..*</strong> two-to-many multiplicity</span>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Selected concept" aria-live="polite" hidden>
+      <div id="inspector-content"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Adapted from <a href="urhg-defns-plainsvg.svg">Robbie Morrison’s diagram</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    <p>German excerpts from the official text. The English translation is linked above.</p>
+  </footer>
+
+  <div class="concept-tooltip" id="concept-tooltip" role="tooltip" aria-hidden="true" hidden></div>
+
+  <noscript><p class="noscript">JavaScript is required for the German legal text. You can still <a href="urhg-defns-plainsvg.svg">view the original diagram</a>.</p></noscript>
+</body>
+</html>
